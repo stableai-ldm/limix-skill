@@ -62,21 +62,6 @@
       1.12
     ]
   },
-  "acceptance": {
-    "classification": {
-      "balanced_accuracy_min": 0.9,
-      "positive_recall_min": 0.9,
-      "negative_recall_min": 0.9,
-      "precision_min": 0.9,
-      "aspirational_accuracy": 0.95
-    },
-    "regression": {
-      "wape_max": 0.08
-    },
-    "timeseries": {
-      "wape_max": 0.1
-    }
-  },
   "freeze_policy": "One seed and ruleset fixed before any LimiX predictions; no seed search, row removal, label changes or test-driven generation.",
   "split": {
     "train": [
