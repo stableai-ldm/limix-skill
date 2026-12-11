@@ -1,0 +1,27 @@
+{
+  "bundle_id": "limix-coffee-synthetic-v2-cny-20261209",
+  "source_type": "fully_synthetic_teaching_data",
+  "public_dataset_used": false,
+  "seed": 20261208,
+  "generation_config": "任务数据/shared/generation_config.json",
+  "generation_rules": "任务数据/shared/生成规则.md",
+  "raw_records": 1542,
+  "main_records": 1458,
+  "warmup_records": 84,
+  "stores": [
+    "街角店",
+    "办公区店",
+    "社区店"
+  ],
+  "currency": "CNY",
+  "quantity_unit": "cups",
+  "disclosure": "固定规则生成的合成教学数据，刻意采用规律稳定、正午已知信息较充分的场景；不是实际门店记录或真实业务精度。",
+  "prediction_results_included": false,
+  "source_code_included": false,
+  "outcome_is_not_input": true,
+  "amount_rescaling": {
+    "multiplier": 7,
+    "real_time_exchange_rate": false,
+    "definition": "Fixed synthetic teaching scale; see generation_config.json for exact rounding."
+  }
+}

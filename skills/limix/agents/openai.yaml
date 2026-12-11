@@ -1,0 +1,5 @@
+interface:
+  display_name: "LimiX 预测助手"
+  icon_small: "./assets/limix.png"
+policy:
+  allow_implicit_invocation: true

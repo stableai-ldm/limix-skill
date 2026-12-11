@@ -1,0 +1,84 @@
+{
+  "bundle_id": "limix-coffee-synthetic-v2-cny-20261209",
+  "content": "synthetic_teaching_data_derived_inputs_and_execution_plan_only",
+  "precomputed_predictions_included": false,
+  "runtime_execution": "not_started",
+  "files": {
+    "data_contract.json": {
+      "sha256": "15aa3a85b5f4fa78fa158370e7411c9920a3204729711f74ab4e45709395c4bf",
+      "bytes": 9882
+    },
+    "source_metadata.json": {
+      "sha256": "51191be26f5955fb8cecfba9cf13be68ea43da9fcc7e0ca260f04d525173f687",
+      "bytes": 951
+    },
+    "test_plan.json": {
+      "sha256": "540e076e6a7cc6d61632d413653a6c8ee809448b1eecfa576923ebec443a008e",
+      "bytes": 2656
+    },
+    "任务数据/classification/classification_predict.csv": {
+      "sha256": "2e87cbdacfde4d63086773ca912550e3a0f89f08d8c9c32c9e3c36f6127e8c65",
+      "bytes": 20861
+    },
+    "任务数据/classification/classification_prediction_index_LOCAL_ONLY.csv": {
+      "sha256": "ecc4a7652f4fb0b3445321c9363adbaa6358579966eca000486d6be8b3edef5e",
+      "bytes": 66043
+    },
+    "任务数据/classification/classification_train.csv": {
+      "sha256": "8fba845cfa8a8e13a902c012a20a888f60b368efd18482585e85b0558a056ba3",
+      "bytes": 125354
+    },
+    "任务数据/classification/classification_truth_LOCAL_ONLY.csv": {
+      "sha256": "ecc4a7652f4fb0b3445321c9363adbaa6358579966eca000486d6be8b3edef5e",
+      "bytes": 66043
+    },
+    "任务数据/regression/regression_predict.csv": {
+      "sha256": "ff07d0eaf0a0dddf121a406741ba945b0bcff8b0da664e890677df54329b6bbe",
+      "bytes": 17555
+    },
+    "任务数据/regression/regression_prediction_index_LOCAL_ONLY.csv": {
+      "sha256": "b8fd84a18eccebad76abec36bae78c5f5e774d8fe76e1a743a9b58b91d9143ec",
+      "bytes": 71182
+    },
+    "任务数据/regression/regression_train.csv": {
+      "sha256": "8f6282ca043fd21e5a1f1005ff2144885c2ac7579353bfaefa5f4316ad11f2aa",
+      "bytes": 119852
+    },
+    "任务数据/regression/regression_truth_LOCAL_ONLY.csv": {
+      "sha256": "b8fd84a18eccebad76abec36bae78c5f5e774d8fe76e1a743a9b58b91d9143ec",
+      "bytes": 71182
+    },
+    "任务数据/shared/feature_lineage.csv": {
+      "sha256": "cb7fcffebd11c4c1f612c6d2833586609617af148ffb5b0e196170f1e1b39205",
+      "bytes": 1226
+    },
+    "任务数据/shared/generation_config.json": {
+      "sha256": "7095438c678c485094fb8b51634d5ab0b835201eafc8a9397d2d6d2f1bc1f42f",
+      "bytes": 4072
+    },
+    "任务数据/shared/monthly_targets_LOCAL_ONLY.csv": {
+      "sha256": "9a61ed74e74a1ff1f1ef168901d2597cee593522c656769231059d61f9898bc4",
+      "bytes": 8609
+    },
+    "任务数据/shared/生成规则.md": {
+      "sha256": "6a84d66f3413a8bd6b1ca29717efcebf773ce825c7ac5799047de3c03806fc44",
+      "bytes": 3157
+    },
+    "任务数据/timeseries/timeseries_2025-04-21_history.csv": {
+      "sha256": "003972c18c5223c57192eb58ba4ea0c963372360190d371014677466683e8a6c",
+      "bytes": 1382
+    },
+    "任务数据/timeseries/timeseries_2025-04-21_predict.csv": {
+      "sha256": "57b63ae476f51dc18271daa87902f2c3d833352b42278c56e2d95185720349b7",
+      "bytes": 101
+    },
+    "任务数据/timeseries/timeseries_2025-04-21_truth_LOCAL_ONLY.csv": {
+      "sha256": "65e0c65345978884d74eb26cfe5a1fc2fef8d75a7fae44b69f6876bdc817171a",
+      "bytes": 122
+    },
+    "原始数据/coffee_daily_LOCAL_ONLY.csv": {
+      "sha256": "4e572ca45de1784e94eb367aa813ff5b7e7e97f2382ceff33eec358a7415f43d",
+      "bytes": 316472
+    }
+  }
+}

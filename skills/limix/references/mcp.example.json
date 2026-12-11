@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "limix": {
+      "type": "http",
+      "url": "https://platform.stable-ai.cn/mcp",
+      "headers": {
+        "Authorization": "Bearer <MCP Key>"
+      }
+    }
+  }
+}

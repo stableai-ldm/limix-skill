@@ -1,0 +1,114 @@
+{
+  "bundle_id": "limix-coffee-synthetic-v2-cny-20261209",
+  "seed": 20261208,
+  "source": "fully_synthetic_teaching_data",
+  "start": "2024-01-01",
+  "end": "2025-04-30",
+  "warmup_start": "2023-12-04",
+  "stores": [
+    {
+      "store_id": "1",
+      "store_name": "街角店",
+      "base_cups": 180,
+      "price_cents": 2800,
+      "noon_share": 0.52
+    },
+    {
+      "store_id": "2",
+      "store_name": "办公区店",
+      "base_cups": 240,
+      "price_cents": 3150,
+      "noon_share": 0.58
+    },
+    {
+      "store_id": "3",
+      "store_name": "社区店",
+      "base_cups": 300,
+      "price_cents": 3500,
+      "noon_share": 0.63
+    }
+  ],
+  "parameters": {
+    "weekday_weights": [
+      0.88,
+      0.92,
+      0.97,
+      1.0,
+      1.1,
+      1.2,
+      1.12
+    ],
+    "booking_fraction_by_weekday": [
+      0.08,
+      0.09,
+      0.1,
+      0.11,
+      0.15,
+      0.12,
+      0.08
+    ],
+    "annual_season_amplitude": 0.06,
+    "annual_season_phase": -0.5,
+    "daily_linear_trend": 0.0001,
+    "day_demand_log_sd": 0.05,
+    "noon_log_sd": 0.006,
+    "afternoon_walkin_log_sd": 0.015,
+    "booking_log_sd": 0.12,
+    "booking_cancellation_normal_sd": 0.01,
+    "goal_booking_fulfillment_assumption": 0.992,
+    "monthly_goal_intensity_cycle": [
+      0.88,
+      1.0,
+      1.12
+    ]
+  },
+  "acceptance": {
+    "classification": {
+      "balanced_accuracy_min": 0.9,
+      "positive_recall_min": 0.9,
+      "negative_recall_min": 0.9,
+      "precision_min": 0.9,
+      "aspirational_accuracy": 0.95
+    },
+    "regression": {
+      "wape_max": 0.08
+    },
+    "timeseries": {
+      "wape_max": 0.1
+    }
+  },
+  "freeze_policy": "One seed and ruleset fixed before any LimiX predictions; no seed search, row removal, label changes or test-driven generation.",
+  "split": {
+    "train": [
+      "2024-01-01",
+      "2024-12-31"
+    ],
+    "validation": [
+      "2025-01-01",
+      "2025-02-28"
+    ],
+    "test": [
+      "2025-03-01",
+      "2025-04-30"
+    ]
+  },
+  "currency": "CNY",
+  "quantity_unit": "cups",
+  "scope": "Coffee drinks only; no food, tea, refunds, taxes or tips. Unlimited enough stock; no stockout truncation.",
+  "noon_share_semantics": "Fixed handbook fraction of ordinary walk-in demand sold before noon; excludes afternoon preorders. It is a planning convention, not computed from the current day final sales.",
+  "goals": "At month start, use the fixed baseline/calendar/booking formula on the pre-rescale amount scale; round monthly minor units, allocate them by weekday largest remainder, then multiply both monthly and daily frozen amounts by 7. Exact daily totals equal the monthly plan. No sampled current-month outcomes enter goal setting.",
+  "validation_week": "2025-02-17 through 2025-02-23, latest complete Monday-Sunday fully in February",
+  "withheld_week": "2025-04-21 through 2025-04-27, latest complete Monday-Sunday fully in April",
+  "amount_rescaling": {
+    "kind": "fixed_synthetic_amount_rescaling",
+    "source_bundle_id": "limix-coffee-synthetic-v2-20261208",
+    "multiplier": 7,
+    "real_time_exchange_rate": false,
+    "amount_decimal_places": 2,
+    "historical_mean_decimal_places": 12,
+    "model_input_policy": "All six frozen dimensionless/cup model inputs are preserved byte for byte.",
+    "monthly_goal_rounding": "Use menu price_cents / 7 in the original calendar formula; ROUND_HALF_UP to integer original-scale minor units, allocate by largest remainder with calendar-order ties, then multiply the frozen monthly and daily amounts by 7.",
+    "historical_mean_rounding": "Recompute the previous 7/28-day arithmetic mean on the original amount scale, format with Python float .12f as in the frozen generator, then multiply its exact decimal representation by 7; never round again to cents.",
+    "meaning": "固定合成教学金额尺度调整：所有原冻结金额乘7，菜单单价为28、31.50、35元；不是实时汇率或真实报价。金额保留2位、历史均值及还原系数保留12位小数；比例、份数、分类标签及数据分区保持不变。"
+  }
+}

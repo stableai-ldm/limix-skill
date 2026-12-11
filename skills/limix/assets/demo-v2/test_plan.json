@@ -1,0 +1,90 @@
+{
+  "bundle_id": "limix-coffee-synthetic-v2-cny-20261209",
+  "status": "not_started",
+  "precomputed_predictions_included": false,
+  "measured_metrics": null,
+  "partitions": {
+    "train": {
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "rows": 1098
+    },
+    "development_history": {
+      "start": "2025-01-01",
+      "end": "2025-02-28",
+      "rows": 177,
+      "included_in_current_prediction": false
+    },
+    "test": {
+      "start": "2025-03-01",
+      "end": "2025-04-30",
+      "rows": 183
+    }
+  },
+  "information_time": "逐日正午回放；历史统计排除当日，并非在3月1日一次预知后两个月。",
+  "row_index": {
+    "base": 0,
+    "header_counted": false,
+    "prediction_rows": 183,
+    "original_rows": [
+      0,
+      182
+    ],
+    "anchor_count": 0,
+    "id_column": "sample_id",
+    "classification_ids": "train/predict皆包含唯一字符串sample_id，业务features不含ID",
+    "regression_identity": "用完整返回特征匹配本地映射，不假设顺序"
+  },
+  "targets": {
+    "classification": "daily_target_met=1指当天最终营业额达到预先分配的日目标，不是本月最终是否达标",
+    "regression": "daily_revenue_ratio=全天营业额/过去7天日均营业额，返回后乘同一行历史均值还原CNY；不是下午增量",
+    "timeseries": "街角店daily_coffee_cups，咖啡饮品份数，单位杯"
+  },
+  "model_specification": {
+    "model_type": "LIMIX_16M",
+    "classification_threshold": 0.5,
+    "threshold_search_allowed": false,
+    "must_verify_actual_returned_model": true
+  },
+  "evaluation": {
+    "classification": [
+      "accuracy",
+      "precision",
+      "recall",
+      "specificity",
+      "balanced_accuracy",
+      "confusion_matrix"
+    ],
+    "regression": [
+      "MAE_CNY",
+      "RMSE_CNY",
+      "WAPE",
+      "negative_predictions",
+      "below_known_noon_revenue_count"
+    ],
+    "timeseries": [
+      "MAE_cups",
+      "RMSE_cups",
+      "WAPE"
+    ],
+    "never_substitute_cached_results": true
+  },
+  "timeseries_protocol": {
+    "history_rows": 91,
+    "context_size": 84,
+    "horizon": 7,
+    "predict_rows": 7,
+    "require_predict_data_version_id": true,
+    "default_window": "timeseries_2025-04-21",
+    "prediction_start": "2025-04-21",
+    "prediction_end": "2025-04-27",
+    "future_truth": "仅本地核验，不上传"
+  },
+  "explanation_scope": [
+    "数据来源及含义",
+    "输入与答案隔离",
+    "实际LimiX输出与本地误差",
+    "成绩含义及边界"
+  ],
+  "execution_transport": "Only current host-exposed LimiX MCP tools; no API/direct-client/local-prediction fallback."
+}

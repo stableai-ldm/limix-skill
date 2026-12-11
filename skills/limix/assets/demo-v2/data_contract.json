@@ -1,0 +1,261 @@
+{
+  "bundle_id": "limix-coffee-synthetic-v2-cny-20261209",
+  "data_origin": "fully_synthetic_teaching_data",
+  "scope": "bundled_demo_whitelist_for_demo_evaluation_and_teaching_only",
+  "user_owned_data_scope": "prediction_delivery_with_optional_user_authorized_quality_validation_no_model_explanation",
+  "execution_policy": "fresh_host_MCP_execution_required_no_cached_or_precomputed_results",
+  "runtime_execution": "not_started",
+  "execution_default": "current_host_MCP_schema_no_API_or_direct_MCP_fallback",
+  "precomputed_predictions_included": false,
+  "measured_metrics": null,
+  "source_metadata": "source_metadata.json",
+  "daily_source": "原始数据/coffee_daily_LOCAL_ONLY.csv",
+  "monthly_targets": "任务数据/shared/monthly_targets_LOCAL_ONLY.csv",
+  "generation_config": "任务数据/shared/generation_config.json",
+  "source_data": [
+    {
+      "path": "原始数据/coffee_daily_LOCAL_ONLY.csv",
+      "rows": 1542,
+      "columns": 24,
+      "start": "2023-12-04",
+      "end": "2025-04-30",
+      "date_column": "date",
+      "date_format": "%Y-%m-%d",
+      "role": "local_raw",
+      "upload_allowed": false,
+      "purpose": "含午前记录、月/日目标及事后答案的合成每日经营账，仅本地预览、核验和溯源"
+    }
+  ],
+  "jobs": [
+    {
+      "name": "classification",
+      "capability": "classification",
+      "train": "任务数据/classification/classification_train.csv",
+      "predict": "任务数据/classification/classification_predict.csv",
+      "target": "daily_target_met",
+      "train_rows": 1098,
+      "predict_rows": 183,
+      "features": [
+        "store_id",
+        "weekday",
+        "regular_noon_share",
+        "noon_revenue_target_ratio",
+        "booked_revenue_target_ratio",
+        "past7_revenue_target_ratio",
+        "noon_vs_recent7_noon",
+        "past7_noon_share"
+      ],
+      "mapping": "任务数据/classification/classification_prediction_index_LOCAL_ONLY.csv",
+      "truth": "任务数据/classification/classification_truth_LOCAL_ONLY.csv",
+      "model_type": "LIMIX_16M",
+      "unit": "binary",
+      "id_column": "sample_id",
+      "binary_cls_threshold": 0.5,
+      "oof_threshold_search": false,
+      "execution_status": "not_started",
+      "original_rows": 183,
+      "test_rows": 183,
+      "validation_rows": 0,
+      "anchor_rows": 0,
+      "truth_rows": 183,
+      "prediction_time": "每个门店日12:00，只有正午已知记录、已确认预约及预设目标作为输入",
+      "business_unit": "binary"
+    },
+    {
+      "name": "regression",
+      "capability": "regression",
+      "train": "任务数据/regression/regression_train.csv",
+      "predict": "任务数据/regression/regression_predict.csv",
+      "target": "daily_revenue_ratio",
+      "train_rows": 1098,
+      "predict_rows": 183,
+      "features": [
+        "store_id",
+        "weekday",
+        "regular_noon_share",
+        "noon_revenue_to_recent7",
+        "booked_revenue_to_recent7",
+        "past7_noon_share",
+        "past28_revenue_to_recent7",
+        "noon_vs_recent7_noon"
+      ],
+      "mapping": "任务数据/regression/regression_prediction_index_LOCAL_ONLY.csv",
+      "truth": "任务数据/regression/regression_truth_LOCAL_ONLY.csv",
+      "model_type": "LIMIX_16M",
+      "unit": "ratio; restore to CNY before presentation and scoring",
+      "scale_column": "scale_past7_daily_revenue",
+      "original_target": "daily_revenue",
+      "restoration": "predicted ratio * matching row scale; no clipping and no adding noon revenue",
+      "execution_status": "not_started",
+      "original_rows": 183,
+      "test_rows": 183,
+      "validation_rows": 0,
+      "anchor_rows": 0,
+      "truth_rows": 183,
+      "prediction_time": "每个门店日12:00，只有正午已知记录、已确认预约及预设目标作为输入",
+      "business_unit": "CNY",
+      "output_transform": "multiply_prediction_by_scale"
+    },
+    {
+      "name": "timeseries_2025-04-21",
+      "capability": "timeseries",
+      "train": "任务数据/timeseries/timeseries_2025-04-21_history.csv",
+      "history": "任务数据/timeseries/timeseries_2025-04-21_history.csv",
+      "predict": "任务数据/timeseries/timeseries_2025-04-21_predict.csv",
+      "truth": "任务数据/timeseries/timeseries_2025-04-21_truth_LOCAL_ONLY.csv",
+      "mapping": "任务数据/timeseries/timeseries_2025-04-21_truth_LOCAL_ONLY.csv",
+      "target": "coffee_cups",
+      "date_column": "date",
+      "features": [],
+      "train_rows": 91,
+      "history_rows": 91,
+      "predict_rows": 7,
+      "context_size": 84,
+      "horizon": 7,
+      "store_id": "1",
+      "store_name": "街角店",
+      "unit": "cups/day",
+      "prediction_start": "2025-04-21",
+      "prediction_end": "2025-04-27",
+      "model_type": "LIMIX_16M",
+      "execution_status": "not_started",
+      "explicit_prediction_dates": true,
+      "require_predict_data_version_id": true,
+      "cutoff": "2025-04-20",
+      "history_start": "2025-01-20"
+    }
+  ],
+  "test_plan": "test_plan.json",
+  "files": {
+    "原始数据/coffee_daily_LOCAL_ONLY.csv": {
+      "sha256": "4e572ca45de1784e94eb367aa813ff5b7e7e97f2382ceff33eec358a7415f43d",
+      "bytes": 316472,
+      "role": "local_raw",
+      "upload_allowed": false
+    },
+    "任务数据/shared/monthly_targets_LOCAL_ONLY.csv": {
+      "sha256": "9a61ed74e74a1ff1f1ef168901d2597cee593522c656769231059d61f9898bc4",
+      "bytes": 8609,
+      "role": "local_raw",
+      "upload_allowed": false
+    },
+    "任务数据/shared/generation_config.json": {
+      "sha256": "7095438c678c485094fb8b51634d5ab0b835201eafc8a9397d2d6d2f1bc1f42f",
+      "bytes": 4072,
+      "role": "generation_reference",
+      "upload_allowed": false
+    },
+    "任务数据/shared/生成规则.md": {
+      "sha256": "6a84d66f3413a8bd6b1ca29717efcebf773ce825c7ac5799047de3c03806fc44",
+      "bytes": 3157,
+      "role": "generation_reference",
+      "upload_allowed": false
+    },
+    "任务数据/classification/classification_train.csv": {
+      "sha256": "8fba845cfa8a8e13a902c012a20a888f60b368efd18482585e85b0558a056ba3",
+      "bytes": 125354,
+      "role": "model_input",
+      "upload_allowed": true
+    },
+    "任务数据/classification/classification_predict.csv": {
+      "sha256": "2e87cbdacfde4d63086773ca912550e3a0f89f08d8c9c32c9e3c36f6127e8c65",
+      "bytes": 20861,
+      "role": "model_input",
+      "upload_allowed": true
+    },
+    "任务数据/classification/classification_prediction_index_LOCAL_ONLY.csv": {
+      "sha256": "ecc4a7652f4fb0b3445321c9363adbaa6358579966eca000486d6be8b3edef5e",
+      "bytes": 66043,
+      "role": "local_index",
+      "upload_allowed": false
+    },
+    "任务数据/classification/classification_truth_LOCAL_ONLY.csv": {
+      "sha256": "ecc4a7652f4fb0b3445321c9363adbaa6358579966eca000486d6be8b3edef5e",
+      "bytes": 66043,
+      "role": "local_truth",
+      "upload_allowed": false
+    },
+    "任务数据/regression/regression_train.csv": {
+      "sha256": "8f6282ca043fd21e5a1f1005ff2144885c2ac7579353bfaefa5f4316ad11f2aa",
+      "bytes": 119852,
+      "role": "model_input",
+      "upload_allowed": true
+    },
+    "任务数据/regression/regression_predict.csv": {
+      "sha256": "ff07d0eaf0a0dddf121a406741ba945b0bcff8b0da664e890677df54329b6bbe",
+      "bytes": 17555,
+      "role": "model_input",
+      "upload_allowed": true
+    },
+    "任务数据/regression/regression_prediction_index_LOCAL_ONLY.csv": {
+      "sha256": "b8fd84a18eccebad76abec36bae78c5f5e774d8fe76e1a743a9b58b91d9143ec",
+      "bytes": 71182,
+      "role": "local_index",
+      "upload_allowed": false
+    },
+    "任务数据/regression/regression_truth_LOCAL_ONLY.csv": {
+      "sha256": "b8fd84a18eccebad76abec36bae78c5f5e774d8fe76e1a743a9b58b91d9143ec",
+      "bytes": 71182,
+      "role": "local_truth",
+      "upload_allowed": false
+    },
+    "任务数据/timeseries/timeseries_2025-04-21_predict.csv": {
+      "sha256": "57b63ae476f51dc18271daa87902f2c3d833352b42278c56e2d95185720349b7",
+      "bytes": 101,
+      "role": "model_input",
+      "upload_allowed": true
+    },
+    "任务数据/timeseries/timeseries_2025-04-21_history.csv": {
+      "sha256": "003972c18c5223c57192eb58ba4ea0c963372360190d371014677466683e8a6c",
+      "bytes": 1382,
+      "role": "model_input",
+      "upload_allowed": true
+    },
+    "任务数据/timeseries/timeseries_2025-04-21_truth_LOCAL_ONLY.csv": {
+      "sha256": "65e0c65345978884d74eb26cfe5a1fc2fef8d75a7fae44b69f6876bdc817171a",
+      "bytes": 122,
+      "role": "local_truth",
+      "upload_allowed": false
+    },
+    "任务数据/shared/feature_lineage.csv": {
+      "sha256": "cb7fcffebd11c4c1f612c6d2833586609617af148ffb5b0e196170f1e1b39205",
+      "bytes": 1226,
+      "role": "generation_reference",
+      "upload_allowed": false
+    },
+    "test_plan.json": {
+      "sha256": "540e076e6a7cc6d61632d413653a6c8ee809448b1eecfa576923ebec443a008e",
+      "bytes": 2656,
+      "role": "execution_plan",
+      "upload_allowed": false
+    },
+    "source_metadata.json": {
+      "sha256": "51191be26f5955fb8cecfba9cf13be68ea43da9fcc7e0ca260f04d525173f687",
+      "bytes": 951,
+      "role": "source_reference",
+      "upload_allowed": false
+    }
+  },
+  "execution_scope": {
+    "default_demo": [
+      "classification",
+      "regression",
+      "timeseries_2025-04-21"
+    ],
+    "default_remote_predictions": 3,
+    "model_input_files": 6,
+    "additional_validation_windows_allowed_by_default": false
+  },
+  "units": {
+    "amount": "CNY",
+    "quantity": "cups",
+    "regression_model_output": "ratio",
+    "regression_business_output": "CNY"
+  },
+  "preview": {
+    "path": "../demo-preview.csv",
+    "rows": 10,
+    "sha256": "5ec194749b5dd0a0b78373562bf06e832ddd8eb3432081ada568607599959f4c",
+    "source": "first ten non-warmup daily rows, selected columns without altered values"
+  }
+}
