@@ -233,7 +233,9 @@ def main():
         metrics["unit"] = "cups"
         anchor_mismatches = []
     report = {"bundle_id": BUNDLE_ID, "scope": "bundled_demo_only", "task": args.task,
-              "status": "evaluated", "execution_mode": "new_mcp_result", "execution": evidence, "metrics": metrics, "rows": rows,
+              "status": "evaluated", "execution_mode": "new_mcp_result",
+              "execution": {name: evidence[name] for name in ("transport", "execution_channel", "state", "done", "in_sample")},
+              "metrics": metrics, "rows": rows,
               "anchor_mismatches": anchor_mismatches,
               "host_provenance_audit": {
                   "independently_authenticated_by_this_script": False,

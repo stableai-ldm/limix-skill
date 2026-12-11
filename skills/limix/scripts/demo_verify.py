@@ -18,8 +18,8 @@ import stat
 import zipfile
 
 BUNDLE_ID = "limix-coffee-synthetic-v2-cny-20261209"
-EXPECTED_MANIFEST_SHA256 = "5e69d981b83d3903b7c1a1a15cf2a0d205edf98c6948290d4ff029955e418de9"
-EXPECTED_CONTRACT_SHA256 = "15aa3a85b5f4fa78fa158370e7411c9920a3204729711f74ab4e45709395c4bf"
+EXPECTED_MANIFEST_SHA256 = "677d0481af6a5248165e8e4a8396876d9bf407a57a9e8e766adb7db86bdd63a5"
+EXPECTED_CONTRACT_SHA256 = "3d70c41c2f9535a2ba5f23af959b208b6c560d2d02483fa907a12287875a557f"
 SKILL_ROOT = Path(__file__).resolve().parents[1]
 ROOT = SKILL_ROOT / "assets/demo-v2"
 # Narrow exceptions for regular host metadata files. Never exported.
