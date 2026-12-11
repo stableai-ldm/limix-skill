@@ -69,7 +69,7 @@ python3 -B "<Skill目录>/scripts/demo_verify.py" --copy-to "<本次任务目录
 
 月目标由预先固定的经营基准、日历及目标强度制定，按星期权重分摊且精确到分；没有从当月实际收入反推目标。是否达标由“全天营业额 ≥ 日目标”计算，是监督标签的来源；预测时不知道全天营业额，因此仍需 LimiX 判断。`regular_noon_share` 是合成门店事先约定的常规散客午前份额，不是用当天最终销量倒算；`past7_noon_share` 则来自此前已发生的记录。不能把生成设定称为模型发现的规律或因素重要性。
 
-时序历史、上下文长度与预测范围以所选 job 为准，满足已观察到的 `history_rows >= context_size + horizon` 约束。下周真实杯数仅用于本地验证，不进入历史输入。分类训练和预测表都保留唯一字符串 `sample_id` 作为结果关联标识，不能把它当业务因素；回归按完整返回特征关联本地映射。当前服务若不能处理固定列结构或返回可核实的对应信息，报告兼容性缺口，不自行改输入或哈希后宣称符合原方案。
+时序样例的历史窗口、上下文长度和预测跨度以所选任务的配置为准。下周真实杯数仅用于本地验证，不进入历史输入。分类训练和预测表都保留唯一字符串 `sample_id` 作为结果关联标识，不能把它当业务因素；回归按完整返回特征关联本地映射。当前服务若不能处理固定列结构或返回可核实的对应信息，报告兼容性缺口，不自行改输入或哈希后宣称符合原方案。
 
 ## 5. 真实运行
 
@@ -81,7 +81,7 @@ python3 -B "<Skill目录>/scripts/demo_verify.py" --copy-to "<本次任务目录
 | 回归 | 分别上传 train、predict；`target_column="daily_revenue_ratio"`，`mode="regression"` |
 | 时序 | `data_version_id` ← history；`predict_data_version_id` ← 7 行空目标 predict；`col_date="date"`，`col_target="coffee_cups"`，`context_size` 与 `horizon` 从 job 读取，当前 Schema 支持时 `quantile=false` |
 
-不要从 API 借当前 MCP 未公开的参数；实际工具变更时记录差异。只有部署明确支持时才设置分类 `binary_cls_threshold=0.5, oof_threshold_search=false`；不以留出真值调阈值、换模型或改数据追分。
+使用当前工具声明的参数。分类按服务返回的类别评分，留出的答案只用于预测后的核对。
 
 保存真实任务号，`queued/running` 查询同一任务；成功终态后取完整结果，少量 `preview` 不够。失败或受理未知按 [异常处理](errors.md) 恢复，不能用历史成绩、脚本直连、语言模型或本地模拟补齐。授权续接及已有成功结果时沿用记录，不为补讲解重复上传或预测。
 
@@ -97,7 +97,7 @@ python3 -B "<Skill目录>/scripts/demo_verify.py" --copy-to "<本次任务目录
 
 用 [demo_evaluate.py](../scripts/demo_evaluate.py) 对固定数据及本次结果评分。先无损规范化原始输出：分类/回归使用本地映射中的 `row_id`（其值等于 `sample_id`）与 `prediction` 关联，完整 183 行；时序为 `date,prediction`，完整 7 行。分类 `prediction` 为服务原始 0 或 1，可另附已确认映射的 `probability`。**回归规范化 CSV 的 `prediction` 必须保留服务原始倍率，不能提前换成元。** 评价脚本依据 contract 的 `scale_column` 取该条已知历史均值，只还原一次金额；评分输出明细中的 `prediction` 才是元，并保留 `raw_prediction_ratio` 与 `prediction_scale`。保留原始结果与转换记录。
 
-每个任务单独保存 `run-evidence.json`，字段取真实记录：
+每个任务在本地单独保存 `run-evidence.json`，按下表填写。任务编号、文件路径和调用记录留在本地。可分享的评分报告只包含执行状态、合成样例的预测与评分。
 
 | 字段 | 要求 |
 | --- | --- |
@@ -107,7 +107,7 @@ python3 -B "<Skill目录>/scripts/demo_verify.py" --copy-to "<本次任务目录
 | `transport` / `execution_channel` | `"mcp"` / `"host_mcp"` |
 | `state` / `done` / `in_sample` | `"succeeded"` / `true` / `false`，须有对应服务记录 |
 | `input_hashes` | 键为所选 job 模型输入的 **contract 相对路径**，值为各文件 SHA-256；仅含 train/predict 或 history/predict |
-| `raw_result_file` | 服务完整结果解码后的 CSV 文件路径，相对该 evidence 文件目录解析；另行保留原始 MCP 回执供来源核验 |
+| `raw_result_file` | 服务完整结果解码后的 CSV 文件路径，相对本地记录目录解析。来源核验使用本地回执，保存时移除凭据和临时下载链接 |
 | `raw_result_sha256` / `normalized_predictions_sha256` | 原始文件和规范化 CSV 各自的 SHA-256 |
 | `prediction_column` | 本次原始结果 CSV 中的预测列名，按实测填写，不能猜测 |
 | `prediction_unit` | 回归必填 `"revenue_ratio"`，表示规范化值仍为 LimiX 原始倍率 |
