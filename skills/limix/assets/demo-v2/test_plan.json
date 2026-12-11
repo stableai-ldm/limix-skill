@@ -40,12 +40,6 @@
     "regression": "daily_revenue_ratio=全天营业额/过去7天日均营业额，返回后乘同一行历史均值还原CNY；不是下午增量",
     "timeseries": "街角店daily_coffee_cups，咖啡饮品份数，单位杯"
   },
-  "model_specification": {
-    "model_type": "LIMIX_16M",
-    "classification_threshold": 0.5,
-    "threshold_search_allowed": false,
-    "must_verify_actual_returned_model": true
-  },
   "evaluation": {
     "classification": [
       "accuracy",

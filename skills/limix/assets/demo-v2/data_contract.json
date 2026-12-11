@@ -47,11 +47,8 @@
       ],
       "mapping": "任务数据/classification/classification_prediction_index_LOCAL_ONLY.csv",
       "truth": "任务数据/classification/classification_truth_LOCAL_ONLY.csv",
-      "model_type": "LIMIX_16M",
       "unit": "binary",
       "id_column": "sample_id",
-      "binary_cls_threshold": 0.5,
-      "oof_threshold_search": false,
       "execution_status": "not_started",
       "original_rows": 183,
       "test_rows": 183,
@@ -81,7 +78,6 @@
       ],
       "mapping": "任务数据/regression/regression_prediction_index_LOCAL_ONLY.csv",
       "truth": "任务数据/regression/regression_truth_LOCAL_ONLY.csv",
-      "model_type": "LIMIX_16M",
       "unit": "ratio; restore to CNY before presentation and scoring",
       "scale_column": "scale_past7_daily_revenue",
       "original_target": "daily_revenue",
@@ -117,7 +113,6 @@
       "unit": "cups/day",
       "prediction_start": "2025-04-21",
       "prediction_end": "2025-04-27",
-      "model_type": "LIMIX_16M",
       "execution_status": "not_started",
       "explicit_prediction_dates": true,
       "require_predict_data_version_id": true,
@@ -140,14 +135,14 @@
       "upload_allowed": false
     },
     "任务数据/shared/generation_config.json": {
-      "sha256": "7095438c678c485094fb8b51634d5ab0b835201eafc8a9397d2d6d2f1bc1f42f",
-      "bytes": 4072,
+      "sha256": "52a2917bd363befca22d4634ab5d3e9d402f1c0c1c923830961690e4dd3f31b3",
+      "bytes": 3752,
       "role": "generation_reference",
       "upload_allowed": false
     },
     "任务数据/shared/生成规则.md": {
-      "sha256": "6a84d66f3413a8bd6b1ca29717efcebf773ce825c7ac5799047de3c03806fc44",
-      "bytes": 3157,
+      "sha256": "1bbca07b5dc82528527beec16b3aac0d2a7319e5dc8431548408156180ef6136",
+      "bytes": 3165,
       "role": "generation_reference",
       "upload_allowed": false
     },
@@ -224,8 +219,8 @@
       "upload_allowed": false
     },
     "test_plan.json": {
-      "sha256": "540e076e6a7cc6d61632d413653a6c8ee809448b1eecfa576923ebec443a008e",
-      "bytes": 2656,
+      "sha256": "9a95c2ab47cceac00ad6270ea3081594928f99f27badd2d1c5906adb8b87fd80",
+      "bytes": 2471,
       "role": "execution_plan",
       "upload_allowed": false
     },
